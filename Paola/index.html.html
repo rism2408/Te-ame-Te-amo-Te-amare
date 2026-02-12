@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💜</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#b57edc;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Fondo estrellas */
+#estrellas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.estrella{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:brillar 1.5s infinite alternate;
+}
+
+@keyframes brillar{
+    from{opacity:0.4;}
+    to{opacity:1;}
+}
+
+h1{
+    margin-top:120px;
+    font-size:70px;
+    text-shadow:0px 0px 15px rgba(0,0,0,0.7);
+}
+
+p{
+    max-width:750px;
+    margin:20px auto;
+    font-size:24px;
+    text-shadow:0px 0px 10px rgba(0,0,0,0.7);
+}
+
+/* Botones centrados correctamente */
+button{
+    padding:18px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    background:white;
+    color:#7a4bcf;
+    margin-top:40px;
+    position:relative;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Fotos */
+#contenedorFotos{
+    display:none;
+    position:relative;
+    width:100%;
+    height:70vh;
+}
+
+.foto{
+    position:absolute;
+    width:230px;
+    cursor:grab;
+    border-radius:12px;
+    box-shadow:0px 10px 25px rgba(0,0,0,0.6);
+}
+
+#textoMover{
+    display:none;
+    font-size:28px;
+    margin-top:60px;
+}
+
+#botonFinal{
+    display:none;
+    margin-top:30px;
+}
+
+/* Pantalla final */
+#pantallaFinal{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    padding:50px;
+}
+
+#pantallaFinal img{
+    width:350px;
+    border-radius:15px;
+    box-shadow:0px 10px 25px rgba(0,0,0,0.6);
+}
+
+#textoFinal{
+    font-size:28px;
+    max-width:500px;
+    text-align:left;
+    text-shadow:0px 0px 15px rgba(0,0,0,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<div id="estrellas"></div>
+
+<h1 id="titulo">TE AMO</h1>
+<p id="mensajeInicio">
+Con esto te quiero demostrar lo importante que eres para mi 
+y todo el amor que siento por ti.
+</p>
+
+<button id="botonInicio">Me quieres acompañar?</button>
+
+<div id="contenedorFotos">
+    <img src="foto1.jpg" class="foto" style="top:80px; left:40%;">
+    <img src="foto2.jpg" class="foto" style="top:50px; left:40%;">
+    <img src="foto3.jpg" class="foto" style="top:80px; left:40%;">
+    <img src="foto4.jpg" class="foto" style="top:80px; left:40%;">
+    <img src="foto5.jpg" class="foto" style="top:80px; left:40%;">
+    <img src="foto6.jpg" class="foto" style="top:80px; left:40%;">
+    <img src="foto7.jpg" class="foto" style="top:80px; left:40%;">
+    <img src="foto8.jpg" class="foto" style="top:80px; left:40%;">
+</div>
+
+<p id="textoMover">Mueve las fotos 💜</p>
+<button id="botonFinal">Me sigues acompañando?</button>
+
+<div id="pantallaFinal">
+    <img src="final.png">
+    <div id="textoFinal">
+        Esta canción salio el 28 de agosto de 2023 y cada vez que la escucho no puedo no pensar en ti mi amor 💜
+    </div>
+</div>
+
+<audio id="musica" src="cancion.mp3"></audio>
+
+<script>
+
+/* Estrellas */
+for(let i=0;i<180;i++){
+    let estrella=document.createElement("div");
+    estrella.className="estrella";
+    estrella.style.top=Math.random()*100+"vh";
+    estrella.style.left=Math.random()*100+"vw";
+    document.getElementById("estrellas").appendChild(estrella);
+}
+
+let paso=0;
+let movimientos=0;
+let botonInicio=document.getElementById("botonInicio");
+
+/* Botón huye */
+botonInicio.addEventListener("mouseover",function(){
+    if(paso==0){
+        movimientos++;
+        botonInicio.style.position="absolute";
+        botonInicio.style.top=Math.random()*80+"%";
+        botonInicio.style.left=Math.random()*80+"%";
+
+        if(movimientos>5){
+            paso=1;
+            botonInicio.style.position="relative";
+            botonInicio.style.top="0";
+            botonInicio.style.left="0";
+        }
+    }
+});
+
+/* Click botón inicio */
+botonInicio.addEventListener("click",function(){
+
+    if(paso==1){
+        document.getElementById("titulo").innerText=
+        "Aveces no me salen las palabras para decirte lo que siento por ti...";
+
+        document.getElementById("mensajeInicio").innerText=
+        "Si cogieras una gota de agua del océano cada vez que le das una vuelta caminando al planeta, terminarías con toda el agua del planeta y todavía no seria equivalente a cuanto te amo 💜";
+
+        botonInicio.innerText="Me acompañas?";
+        paso=2;
+    }
+    else if(paso==2){
+        document.getElementById("titulo").style.display="none";
+        document.getElementById("mensajeInicio").style.display="none";
+        botonInicio.style.display="none";
+
+        document.getElementById("contenedorFotos").style.display="block";
+        document.getElementById("textoMover").style.display="block";
+    }
+});
+
+/* Arrastrar fotos */
+let fotos=document.querySelectorAll(".foto");
+let movidas=0;
+
+fotos.forEach(foto=>{
+    let offsetX, offsetY, movida=false;
+
+    foto.onmousedown=function(e){
+        offsetX=e.clientX-foto.offsetLeft;
+        offsetY=e.clientY-foto.offsetTop;
+
+        document.onmousemove=function(e){
+            foto.style.left=(e.clientX-offsetX)+"px";
+            foto.style.top=(e.clientY-offsetY)+"px";
+        };
+
+        document.onmouseup=function(){
+            document.onmousemove=null;
+
+            if(!movida){
+                movidas++;
+                movida=true;
+            }
+
+            if(movidas==fotos.length){
+                document.getElementById("textoMover").style.display="none";
+                document.getElementById("botonFinal").style.display="inline-block";
+            }
+        };
+    };
+});
+
+/* Final */
+document.getElementById("botonFinal").onclick=function(){
+    document.getElementById("contenedorFotos").style.display="none";
+    document.getElementById("botonFinal").style.display="none";
+
+    let pantalla=document.getElementById("pantallaFinal");
+    pantalla.style.display="flex";
+
+    document.getElementById("musica").play();
+};
+
+</script>
+
+</body>
+</html>
+
